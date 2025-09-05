@@ -1,0 +1,6 @@
+gist
+*.db
+.git
+.gitignore
+README.md
+data/

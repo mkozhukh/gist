@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tree: {{.TreeName}}</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 1000px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        h1 { color: #333; border-bottom: 2px solid #e1e4e8; padding-bottom: 10px; }
+        .tree-container { margin-top: 30px; }
+        .tree-level { list-style: none; padding-left: 20px; margin: 0; }
+        .tree-level:first-child { padding-left: 0; }
+        .tree-node { margin: 8px 0; position: relative; }
+        .tree-node::before { content: "├─"; position: absolute; left: -20px; color: #999; }
+        .tree-node:last-child::before { content: "└─"; }
+        .tree-level:first-child > .tree-node::before { content: ""; }
+        .node-content { padding: 8px 12px; background: #f8f9fa; border-radius: 6px; border-left: 3px solid #0366d6; }
+        .node-link { color: #0366d6; text-decoration: none; font-weight: 500; }
+        .node-link:hover { text-decoration: underline; }
+        .node-meta { color: #666; font-size: 0.9em; margin-left: 10px; }
+        .tree-info { background: #f1f8ff; border: 1px solid #c8e1ff; border-radius: 6px; padding: 16px; margin-bottom: 20px; }
+        .empty-tree { color: #666; font-style: italic; text-align: center; padding: 40px; }
+    </style>
+</head>
+<body>
+    <h1>{{.TreeName}}</h1>
+    <div class="tree-info">
+        <strong>Tree ID:</strong> {{.TreeUID}}<br>
+        <strong>Total Nodes:</strong> {{.NodeCount}}
+    </div>
+    <div class="tree-container">
+        {{.TreeContent}}
+    </div>
+    {{.FooterContent}}
+</body>
+</html>

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  gist:
+    build: .
+    restart: unless-stopped
+    environment:
+      - GIST_SERVER_BASE_URL=https://gist.teamlor.dev
+    volumes:
+      - ./data:/root/data
+      - ./config.toml:/root/config.toml:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gist.rule=Host(`gist.teamlor.dev`)"
+      - "traefik.http.routers.gist.entrypoints=websecure"
+      - "traefik.http.routers.gist.tls.certresolver=letsencrypt"
+      - "traefik.http.services.gist.loadbalancer.server.port=8080"
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true
